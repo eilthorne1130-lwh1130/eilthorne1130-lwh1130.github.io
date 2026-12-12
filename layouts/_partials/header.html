@@ -1,10 +1,1 @@
-{{- /* 仅首页显示居中标题；文章页不输出 header */ -}}
-{{- if .IsHome }}
-<header class="header">
-    <nav class="header-nav">
-        <div class="logo">
-            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">{{ site.Title }}</a>
-        </div>
-    </nav>
-</header>
-{{- end }}
+{{- /* 顶部不显示任何标题 */ -}}

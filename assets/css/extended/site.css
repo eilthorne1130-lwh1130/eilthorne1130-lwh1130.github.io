@@ -1,20 +1,3 @@
-/* ===== 首页：居中标题 ===== */
-.home .header-nav {
-    justify-content: center;
-}
-
-.home .logo {
-    justify-content: center;
-}
-
-.home .logo a {
-    font-family: "Songti SC", "SimSun", "Noto Serif CJK SC",
-        "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-}
-
 /* ===== 首页：列表贴左边缘，右侧留空 ===== */
 .home .main {
     max-width: none;
