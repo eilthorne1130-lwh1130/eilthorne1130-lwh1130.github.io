@@ -1,0 +1,57 @@
+/* ===== 首页：居中标题 ===== */
+.home .header-nav {
+    justify-content: center;
+}
+
+.home .logo {
+    justify-content: center;
+}
+
+.home .logo a {
+    font-family: "Songti SC", "SimSun", "Noto Serif CJK SC",
+        "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+/* ===== 首页：列表贴左边缘，右侧留空 ===== */
+.home .main {
+    max-width: none;
+    margin: 0;
+    padding: 2.5rem 0 4rem 1.25rem;
+}
+
+.home-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-item + .home-item {
+    margin-top: 0.15rem;
+}
+
+.home-item a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.35rem 0;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.home-item a:hover .home-item-title {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.home-item-title {
+    font-size: 1.05rem;
+}
+
+.home-item-date {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}

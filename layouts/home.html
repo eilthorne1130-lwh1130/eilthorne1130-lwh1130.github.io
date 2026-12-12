@@ -1,0 +1,20 @@
+{{- define "main" }}
+
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+
+{{- if $pages }}
+<ul class="home-list">
+  {{- range $pages }}
+  <li class="home-item">
+    <a href="{{ .RelPermalink }}">
+      <span class="home-item-title">{{ .Title }}</span>
+      {{- if not .Date.IsZero }}
+      <time class="home-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- end }}
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+
+{{- end }}

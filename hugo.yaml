@@ -1,4 +1,5 @@
 baseURL: "https://eilthorne1130-lwh1130.github.io/"
+title: "来一窥eil"
 locale: "zh-cn"
 defaultContentLanguage: "zh"
 
@@ -9,10 +10,14 @@ buildDrafts: false
 buildFuture: false
 buildExpired: false
 
+# 不生成空的 /tags/ 与 /categories/ 页面
+disableKinds: ["taxonomy", "term"]
+
 pagination:
   pagerSize: 10
 
 params:
+  mainSections: ["posts"]
   env: production
   description: "记录技术学习、折腾过程与思考"
   author: "Eilthorne"
