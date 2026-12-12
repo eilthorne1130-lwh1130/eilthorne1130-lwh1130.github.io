@@ -1,4 +1,150 @@
-/* ===== 首页：列表贴左边缘，右侧留空 ===== */
+/* ============================================================
+   背景图
+   ============================================================ */
+body {
+    background-image: url("/images/bg.webp");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #1d1e20;
+}
+
+/* 给内容加一层暗色遮罩，保证可读性 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 16, 18, 0.72);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   文章页：左概览 + 右正文
+   ============================================================ */
+.single .main {
+    max-width: 1320px;
+    padding: 2rem var(--gap) 4rem;
+}
+
+.post-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* --- 左侧概览 --- */
+.post-sidebar {
+    position: sticky;
+    top: 2rem;
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+    background: rgba(30, 31, 34, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.sidebar-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-item + .sidebar-item {
+    margin-top: 0.2rem;
+}
+
+.sidebar-item a {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--secondary);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-item a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--primary);
+}
+
+.sidebar-item.is-active a {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--primary);
+}
+
+.sidebar-item-title {
+    display: block;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.sidebar-item-date {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--tertiary);
+    margin-top: 0.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- 右侧正文：独立卡片，与概览明显分隔 --- */
+.single .post-single {
+    max-width: none;
+    margin: 0;
+    padding: 2rem 2.25rem;
+    border-radius: 12px;
+    background: rgba(24, 25, 28, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.single .post-header {
+    margin-top: 0;
+}
+
+/* ============================================================
+   移动端：隐藏左侧概览，专注正文
+   ============================================================ */
+@media screen and (max-width: 860px) {
+    .post-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .post-sidebar {
+        display: none;
+    }
+
+    .single .main {
+        padding: 1rem var(--gap) 3rem;
+    }
+
+    .single .post-single {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .single .post-title {
+        font-size: 28px;
+    }
+}
+
+/* ============================================================
+   首页：列表贴左边缘，右侧留空
+   ============================================================ */
 .home .main {
     max-width: none;
     margin: 0;
@@ -8,7 +154,14 @@
 .home-list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 1rem 1.25rem;
+    display: inline-block;
+    min-width: 320px;
+    border-radius: 12px;
+    background: rgba(30, 31, 34, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .home-item + .home-item {
@@ -37,4 +190,42 @@
     font-size: 0.8rem;
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
+}
+
+.pin-icon {
+    flex-shrink: 0;
+    color: var(--secondary);
+    opacity: 0.75;
+}
+
+.home-item.is-pinned .home-item-title {
+    font-weight: 600;
+}
+
+/* ============================================================
+   文章页：返回键
+   ============================================================ */
+.header-nav {
+    justify-content: flex-start;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.back-link svg {
+    transition: transform 0.15s ease;
+}
+
+.back-link:hover svg {
+    transform: translateX(-3px);
 }

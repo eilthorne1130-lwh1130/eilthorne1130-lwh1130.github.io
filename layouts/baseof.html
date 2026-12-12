@@ -19,6 +19,8 @@
 {{- $bodyClass := "" }}
 {{- if .IsHome }}
 {{- $bodyClass = "home" }}
+{{- else if eq .Kind `page` }}
+{{- $bodyClass = "single" }}
 {{- else if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
 {{- $bodyClass = "list" }}
 {{- end }}
