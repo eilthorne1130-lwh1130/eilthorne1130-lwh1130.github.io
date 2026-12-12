@@ -16,7 +16,8 @@ params:
   env: production
   description: "记录技术学习、折腾过程与思考"
   author: "Eilthorne"
-  defaultTheme: auto
+  defaultTheme: dark
+  disableThemeToggle: true
   ShowReadingTime: true
   ShowCodeCopyButtons: true
   ShowShareButtons: false
