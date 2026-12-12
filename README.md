@@ -4,7 +4,6 @@
 自动部署到 GitHub Pages。
 
 - 站点：https://eilthorne1130-lwh1130.github.io/
-- RSS：https://eilthorne1130-lwh1130.github.io/index.xml
 
 ## 本地开发
 
@@ -47,12 +46,7 @@ GitHub Actions 会自动构建并部署，一两分钟后线上生效。
 ```
 .
 ├── hugo.yaml                 # 站点配置
-├── content/
-│   ├── posts/                # 文章
-│   ├── about.md              # 关于页
-│   ├── archives.md           # 归档页
-│   └── search.md             # 搜索页
-├── assets/css/extended/      # 自定义样式（覆盖主题）
+├── content/                  # 文章（当前为空）
 ├── archetypes/default.md     # 新文章模板
 ├── themes/PaperMod           # 主题（git submodule）
 └── .github/workflows/hugo.yml

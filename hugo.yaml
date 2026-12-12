@@ -6,81 +6,24 @@ defaultContentLanguage: "zh"
 theme: ["PaperMod"]
 
 enableRobotsTXT: true
-enableEmoji: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
-pygmentsUseClasses: true
 
 pagination:
   pagerSize: 10
-
-outputs:
-  home:
-    - HTML
-    - RSS
-    - JSON
 
 params:
   env: production
   description: "记录技术学习、折腾过程与思考"
   author: "Eilthorne"
-  keywords: ["博客", "技术", "Linux", "Arch", "Hugo"]
-
   defaultTheme: auto
   ShowReadingTime: true
-  ShowShareButtons: false
   ShowCodeCopyButtons: true
-  ShowToc: true
-  ShowBreadCrumbs: true
-  ShowPostNavLinks: true
-  ShowRssButtonInSectionTermList: true
-  ShowAllPagesInArchive: true
-  ShowPageNums: true
-
-  homeInfoParams:
-    Title: "Hi, I'm Eilthorne 👋"
-    Content: |
-      这里记录我的技术笔记、折腾记录和一些思考。
-      - 主要折腾 Linux 和自托管服务
-      - 偶尔写点代码，偶尔写点字
-
-  socialIcons:
-    - name: github
-      title: GitHub
-      url: "https://github.com/eilthorne1130-lwh1130"
-    - name: rss
-      title: RSS
-      url: "index.xml"
-
-  editPost:
-    URL: "https://github.com/eilthorne1130-lwh1130/eilthorne1130-lwh1130.github.io/edit/main/content"
-    Text: "编辑此页"
-    appendFilePath: true
-
-menu:
-  main:
-    - name: 文章
-      url: posts/
-      weight: 1
-    - name: 归档
-      url: archives/
-      weight: 2
-    - name: 标签
-      url: tags/
-      weight: 3
-    - name: 搜索
-      url: search/
-      weight: 4
-    - name: 关于
-      url: about/
-      weight: 5
+  ShowShareButtons: false
+  ShowToc: false
 
 markup:
   goldmark:
     renderer:
       unsafe: true
-  highlight:
-    noClasses: false
-    lineNos: false
-    guessSyntax: true
